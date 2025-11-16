@@ -1,0 +1,52 @@
+[gd_scene load_steps=11 format=3 uid="uid://dqmnr7ns05jfp"]
+
+[ext_resource type="Script" path="res://Balle/grav_balle_rigid.gd" id="1_ddwty"]
+[ext_resource type="Script" path="res://Balle/BalancePointRigid.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://bbfcsaw2ofhw4" path="res://Textures/Balle/Fabric076.png" id="2_ip4js"]
+[ext_resource type="Texture2D" uid="uid://bhfsbaici05rl" path="res://Textures/Balle/Fabric076_1K-PNG_NormalGL.png" id="3_7wkmg"]
+[ext_resource type="Texture2D" uid="uid://1wya3s5v8mqn" path="res://Textures/Balle/Fabric076_1K-PNG_Roughness.png" id="3_j5lkt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5dhxb"]
+albedo_texture = ExtResource("2_ip4js")
+roughness_texture = ExtResource("3_j5lkt")
+normal_enabled = true
+normal_texture = ExtResource("3_7wkmg")
+
+[sub_resource type="SphereMesh" id="SphereMesh_b3l86"]
+material = SubResource("StandardMaterial3D_5dhxb")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gdp2i"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d24ac"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jkdrt"]
+
+[node name="Balle" type="RigidBody3D" groups=["balle"]]
+collision_layer = 0
+gravity_scale = 0.0
+script = ExtResource("1_ddwty")
+
+[node name="Sphere_mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("SphereMesh_b3l86")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("SphereShape3D_gdp2i")
+
+[node name="BalancePoint" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Centre" type="CollisionShape3D" parent="BalancePoint"]
+shape = SubResource("SphereShape3D_d24ac")
+
+[node name="ButArea" type="Area3D" parent="." groups=["balle"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButArea"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_jkdrt")
+
+[connection signal="area_entered" from="BalancePoint" to="BalancePoint" method="_on_BalancePoint_area_entered"]
+[connection signal="area_exited" from="BalancePoint" to="BalancePoint" method="_on_BalancePoint_area_exited"]

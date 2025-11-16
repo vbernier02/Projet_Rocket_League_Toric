@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dg0ifsva2o2vl"]
+
+[ext_resource type="Script" path="res://Scene_main/rl.gd" id="1_g6c4o"]
+[ext_resource type="PackedScene" uid="uid://baluaomh8pdbj" path="res://Tore/toric.tscn" id="2_uft5f"]
+[ext_resource type="PackedScene" uid="uid://dj1e0pyuplvvp" path="res://Joueur/player.tscn" id="4_gkvyi"]
+[ext_resource type="PackedScene" uid="uid://dqmnr7ns05jfp" path="res://Balle/Balle_RigidBody.tscn" id="5_7goll"]
+[ext_resource type="PackedScene" uid="uid://ba81c5tutlipp" path="res://Cage/cage.tscn" id="5_oka5f"]
+
+[node name="RL" type="Node3D"]
+transform = Transform3D(0.997864, -0.0333626, 0.0561699, 0.0360503, 0.998219, -0.0475369, -0.0544839, 0.0494602, 0.997289, 0.0445266, 0.0565925, 0.0840691)
+script = ExtResource("1_g6c4o")
+
+[node name="player" parent="." instance=ExtResource("4_gkvyi")]
+transform = Transform3D(-0.236077, -0.00163509, -0.971732, 0.090714, 0.995594, -0.0237138, 0.967491, -0.0937481, -0.234889, -50.2421, 15.7925, -8.45754)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, -5.58794e-09, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, -118.754, 3.97042, -6.68469)
+shadow_enabled = true
+
+[node name="tore" parent="." instance=ExtResource("2_uft5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_energy = 1.453
+light_indirect_energy = 1.604
+omni_range = 4096.0
+omni_attenuation = -0.071
+
+[node name="but" parent="." instance=ExtResource("5_oka5f")]
+transform = Transform3D(4.8798, 0.0561684, 1.08831, -0.0475059, 4.99957, -0.0450227, -1.08872, 0.0336, 4.87991, -47.7566, 17.3578, 7.07116)
+
+[node name="Balle" parent="." instance=ExtResource("5_7goll")]
+transform = Transform3D(-0.485547, -0.805599, 0.339492, 0.858813, -0.366995, 0.357428, -0.163352, 0.465108, 0.870052, -47.1508, 18.4165, 0.893616)
